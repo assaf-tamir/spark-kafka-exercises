@@ -23,7 +23,7 @@ docker compose exec dev_env python3 ex2.py
 docker compose exec dev_env python3 ex3.py
 ```
 
-Once [Kafdrop](http://localhost:9003) is available, run one command per terminal in this order. The streaming jobs and generator stay active until interrupted.
+Once Kafdrop is available, run one command per terminal in this order. The streaming jobs and generator stay active until interrupted.
 
 | Terminal | Command |
 | --- | --- |
