@@ -1,0 +1,28 @@
+services:
+  zookeeper:
+    image: wurstmeister/zookeeper:latest
+
+  course-kafka:
+    image: wurstmeister/kafka:2.13-2.8.1
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: course-kafka
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CREATE_TOPICS: "sensors-sample:1:1,samples-enriched:1:1,alert-data:1:1"
+    depends_on:
+      - zookeeper
+
+  kafdrop:
+    image: obsidiandynamics/kafdrop:3.30.0
+    environment:
+      KAFKA_BROKERCONNECT: course-kafka:9092
+    ports:
+      - "127.0.0.1:9003:9000"
+    depends_on:
+      - course-kafka
+
+  dev_env:
+    image: ofrir119/developer_env:spark340_ssh
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    entrypoint: ["sleep", "infinity"]
